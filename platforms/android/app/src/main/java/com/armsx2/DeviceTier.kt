@@ -116,12 +116,14 @@ object DeviceTier {
     fun isMotoG24(
         model: String? = runCatching { Build.MODEL }.getOrNull(),
         manufacturer: String? = runCatching { Build.MANUFACTURER }.getOrNull(),
-    ): Boolean = try {
-        if (manufacturer?.contains("motorola", ignoreCase = true) != true) return false
-        val m = model.orEmpty().lowercase()
-        m.contains("g24") || m.contains("xt2423")
-    } catch (_: Throwable) {
-        false
+    ): Boolean {
+        return try {
+            if (manufacturer?.contains("motorola", ignoreCase = true) != true) return false
+            val m = model.orEmpty().lowercase()
+            m.contains("g24") || m.contains("xt2423")
+        } catch (_: Throwable) {
+            false
+        }
     }
 
     /** MediaTek Helio G70/G80/G85 class (all MT6769 variants): 2x Cortex-A75 +
@@ -140,11 +142,13 @@ object DeviceTier {
     /** Small Bifrost Mali by GL_RENDERER ("Mali-G52 MC2", "Mali-G51 MP4", …):
      *  the GPUs whose fill-rate and tile budget put them in the ultra-low
      *  tier. Larger Bifrost (G71/G72/G76) and all Valhall and later are out. */
-    fun isSmallBifrostMali(renderer: String?): Boolean = try {
-        if (renderer?.contains("mali", ignoreCase = true) != true) return false
-        Regex("""\bG(?:31|51|52)(?!\d)""", RegexOption.IGNORE_CASE).containsMatchIn(renderer)
-    } catch (_: Throwable) {
-        false
+    fun isSmallBifrostMali(renderer: String?): Boolean {
+        return try {
+            if (renderer?.contains("mali", ignoreCase = true) != true) return false
+            Regex("""\bG(?:31|51|52)(?!\d)""", RegexOption.IGNORE_CASE).containsMatchIn(renderer)
+        } catch (_: Throwable) {
+            false
+        }
     }
 
     /** Pure predicate behind [isUltraLowEnd], for unit tests. */
